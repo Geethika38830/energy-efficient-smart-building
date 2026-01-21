@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Building Energy Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='background.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2, h3 {
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            width: 420px;
+            margin: 60px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 85%;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        img {
+            width: 80%;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🏢 Energy-Efficient Smart Building</h2>
+
+<div class="box">
+    <form method="POST">
+        <input type="number" name="temp" placeholder="Temperature (°C)" required>
+        <input type="number" name="co2" placeholder="CO₂ Level (ppm)" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <h3>System Control</h3>
+    <p>💡 Lights: {{ result.lights }}</p>
+    <p>❄️ AC: {{ result.ac }}</p>
+    <p>🌬️ Ventilation: {{ result.ventilation }}</p>
+    {% endif %}
+</div>
+
+<h3>📊 Energy Savings (15–20%)</h3>
+<img src="{{ url_for('static', filename='energy.png') }}">
+
+</body>
+</html>
